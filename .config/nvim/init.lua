@@ -60,6 +60,9 @@ vim.pack.add({
 	{ src = "https://github.com/nvim-lua/plenary.nvim" },
 	{ src = "https://github.com/lewis6991/gitsigns.nvim" },
 	{ src = "https://github.com/neogitorg/neogit" },
+
+	-- Markdown Preview
+	{ src = "https://github.com/iamcco/markdown-preview.nvim" },
 })
 
 -- Enable native undotree

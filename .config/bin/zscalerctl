@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SERVICES=(zsaservice zstunnel)
+TRAY=/opt/zscaler/bin/ZSTray
+
+usage() {
+  echo "uso: $(basename "$0") {on|off|status}"
+  exit 1
+}
+
+need_sudo() {
+  if [[ $EUID -ne 0 ]]; then
+    sudo -v || {
+      echo "sudo required"
+      exit 1
+    }
+  fi
+}
+
+zs_off() {
+  need_sudo
+  sudo systemctl disable --now "${SERVICES[@]}"
+  sudo systemctl mask "${SERVICES[@]}"
+  pkill -f "$TRAY" 2>/dev/null || true
+  echo "Zscaler off."
+  zs_status
+}
+
+zs_on() {
+  need_sudo
+  ensure_safe
+  sudo systemctl unmask "${SERVICES[@]}"
+  sudo systemctl enable --now "${SERVICES[@]}"
+  if ! pgrep -f "$TRAY" >/dev/null; then
+    setsid "$TRAY" >/dev/null 2>&1 </dev/null &
+    disown 2>/dev/null || true
+  fi
+  echo "Zscaler restarted."
+  zs_status
+}
+
+zs_status() {
+  local en act
+  for s in "${SERVICES[@]}"; do
+    en=$(systemctl is-enabled "$s" 2>/dev/null) || true
+    act=$(systemctl is-active "$s" 2>/dev/null) || true
+    printf '%-12s enabled=%-10s active=%s\n' "$s" "${en:-?}" "${act:-?}"
+  done
+  if pgrep -f "$TRAY" >/dev/null; then
+    echo "ZSTray       running"
+  else
+    echo "ZSTray       stopped"
+  fi
+}
+
+ensure_safe() {
+  local f=/etc/systemd/coredump.conf.d/off.conf
+  if [[ ! -f $f ]]; then
+    sudo mkdir -p "$(dirname "$f")"
+    printf "[Coredump]\nStorage=none\nProcessSizeMax=0\n" | sudo tee "$f" >/dev/null
+    sudo systemctl daemon-reload
+    echo "Coredumps desativados."
+  fi
+  if [[ $(systemctl --global is-enabled tracker-miner-fs-3.service 2>/dev/null) != masked ]]; then
+    sudo systemctl --global mask tracker-miner-fs-3.service
+    echo "Tracker desativado."
+  fi
+}
+
+case "${1:-}" in
+  off) zs_off ;;
+  on) zs_on ;;
+  status) zs_status ;;
+  *) usage ;;
+esac

@@ -56,3 +56,20 @@ vim.filetype.add({
 		[".*%.gotmpl"] = "gotmpl",
 	},
 })
+
+-- PackChanged:
+-- - install/update markdown-preview.nvim
+vim.api.nvim_create_autocmd("PackChanged", {
+	group = vim.api.nvim_create_augroup("pack_build_hooks", { clear = true }),
+	callback = function(ev)
+		local name, kind = ev.data.spec.name, ev.data.kind
+		if kind ~= "install" and kind ~= "update" then
+			return
+		end
+
+		if name == "markdown-preview.nvim" then
+			vim.notify("markdown-preview.nvim: installing dependencies...")
+			vim.system({ "npx", "--yes", "yarn", "install" }, { cwd = vim.fs.joinpath(ev.data.path, "app") }):wait()
+		end
+	end,
+})
