@@ -1,5 +1,7 @@
 source "$HOME/.config/zsh/my-zsh"
 
+alias dotfiles='git --git-dir=$HOME/.dotfiles --work-tree=$HOME'
+
 # Add cargo.
 export PATH="$HOME/.cargo/bin:$PATH"
 # Add n.

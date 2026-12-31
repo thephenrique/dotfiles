@@ -23,8 +23,8 @@ local function zenburn()
 	vim.api.nvim_set_hl(0, "NeogitDiffAddCursor", { bg = "#2f4f2f", fg = "#ffffff" })
 	vim.api.nvim_set_hl(0, "NeogitDiffDeleteCursor", { bg = "#4f2f2f", fg = "#ffffff" })
 
-	-- Neovim multicursor.
-	vim.api.nvim_set_hl(0, "MCursor", { fg = "#1e1e2e", bg = "#f38ba8", reverse = true })
+	-- Fix Neovim multicursor colors.
+	vim.api.nvim_set_hl(0, "MCursor", { fg = "#9370db", bg = "#0d0d0d", reverse = true })
 end
 
 local colorschemes = {
