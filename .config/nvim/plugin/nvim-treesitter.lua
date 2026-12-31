@@ -4,6 +4,7 @@ nvim_treesitter.install({
 	"javascript",
 	"typescript",
 	"tsx",
+	"svelte",
 	"html",
 	"css",
 	"json",

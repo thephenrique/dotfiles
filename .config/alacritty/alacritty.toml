@@ -20,24 +20,31 @@ blinking = "Always"
 [debug]
 render_timer = false
 
+[env]
+TERM = "xterm-256color"
+
 [font.glyph_offset]
 x = 0
 y = 0
 
 [font]
-size = 16
-# size = 14 for "Ubuntu Mono"
+
+size = 13
+
+# Iosevka Comfy repository.
+# The TTFs already exist there.
+# @LINK https://github.com/protesilaos/iosevka-comfy
 
 [font.bold]
-family = "UbuntuMono Nerd Font"
+family = "Adwaita Mono"
 style = "Bold"
 
 [font.italic]
-family = "UbuntuMono Nerd Font"
+family = "Adwaita Mono"
 style = "Italic"
 
 [font.normal]
-family = "UbuntuMono Nerd Font"
+family = "Adwaita Mono"
 style = "Regular"
 
 [font.offset]

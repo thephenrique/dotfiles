@@ -57,8 +57,6 @@ vim.filetype.add({
 	},
 })
 
--- PackChanged:
--- - install/update markdown-preview.nvim
 vim.api.nvim_create_autocmd("PackChanged", {
 	group = vim.api.nvim_create_augroup("pack_build_hooks", { clear = true }),
 	callback = function(ev)

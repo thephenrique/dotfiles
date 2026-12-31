@@ -17,7 +17,7 @@ conform.setup({
 		jsonc = { "biome", "prettier", stop_after_first = true },
 		yaml = { "prettier", stop_after_first = true },
 		graphql = { "prettier", stop_after_first = true },
-		markdown = { "prettier", stop_after_first = true },
+		markdown = { "oxfmt", "prettier", "oxfmt_default_markdown", stop_after_first = true },
 	},
 	formatters = {
 		shfmt = {
@@ -46,6 +46,13 @@ conform.setup({
 					"prettier.config.cjs",
 					".prettierrc.toml",
 				}, { path = ctx.filename, upward = true })[1] ~= nil
+			end,
+		},
+		-- Fallback to format Markdown with oxfmt and default configs.
+		oxfmt_default_markdown = {
+			inherit = "oxfmt",
+			condition = function()
+				return true
 			end,
 		},
 	},

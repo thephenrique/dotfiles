@@ -32,8 +32,9 @@ vim.opt.relativenumber = true
 vim.opt.number = true
 -- Line whitespaces.
 vim.opt.list = true
-vim.opt.listchars:append({ tab = "  " })
-vim.opt.listchars:append({ trail = "·" })
+vim.opt.listchars:append({ tab = "  ", trail = "·" })
+vim.opt.listchars:append({ tab = "» " })
+-- vim.opt.listchars:append({ lead = "·" })
 vim.opt.fillchars = { eob = " " }
 -- Line wrap.
 vim.opt.wrap = false
@@ -55,8 +56,7 @@ vim.opt.showmatch = true
 
 -- Folding.
 vim.opt.foldenable = true
-vim.opt.foldcolumn = "0"
-vim.opt.foldlevel = 99
+vim.opt.foldmethod = "indent"
 vim.opt.foldlevelstart = 99
 
 -- Indentation.

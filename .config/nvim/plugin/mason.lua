@@ -9,6 +9,7 @@ mason_lspconfig.setup({
 		"ts_ls",
 		"html",
 		"cssls",
+		"svelte",
 
 		"eslint",
 		"oxfmt",
@@ -24,6 +25,8 @@ mason_lspconfig.setup({
 
 		"lua_ls",
 		"stylua",
+
+		"clangd",
 
 		"gopls",
 	},

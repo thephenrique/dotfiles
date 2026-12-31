@@ -1,4 +1,7 @@
 source "$HOME/.config/zsh/my-zsh"
 
-export N_PREFIX="$HOME/n"
-export PATH="$HOME/.local/share/bob/nvim-bin:/usr/local/go/bin:$N_PREFIX/bin:$HOME/.local/bin:$PATH"
+# Add cargo.
+export PATH="$HOME/.cargo/bin:$PATH"
+# Add n.
+# From: curl -L https://bit.ly/n-install | bash
+export N_PREFIX="$HOME/n"; [[ :$PATH: == *":$N_PREFIX/bin:"* ]] || PATH+=":$N_PREFIX/bin"

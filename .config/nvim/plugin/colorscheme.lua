@@ -14,6 +14,17 @@ end
 
 local function zenburn()
 	vim.cmd.colorscheme("zenburn")
+
+	-- Good.
+	vim.api.nvim_set_hl(0, "NeogitDiffAddHighlight", { bg = "#3d5a3d", fg = "#ffffff" })
+	vim.api.nvim_set_hl(0, "NeogitDiffDeleteHighlight", { bg = "#3a2b2b", fg = "#ffffff" })
+	vim.api.nvim_set_hl(0, "NeogitDiffAddInline", { bg = "#7f9f7f", fg = "#ffffff" })
+	vim.api.nvim_set_hl(0, "NeogitDiffDeleteInline", { bg = "#bc6c6c", fg = "#ffffff" })
+	vim.api.nvim_set_hl(0, "NeogitDiffAddCursor", { bg = "#2f4f2f", fg = "#ffffff" })
+	vim.api.nvim_set_hl(0, "NeogitDiffDeleteCursor", { bg = "#4f2f2f", fg = "#ffffff" })
+
+	-- Neovim multicursor.
+	vim.api.nvim_set_hl(0, "MCursor", { fg = "#1e1e2e", bg = "#f38ba8", reverse = true })
 end
 
 local colorschemes = {

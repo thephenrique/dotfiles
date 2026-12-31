@@ -1,10 +1,9 @@
-#!/usr/bin/env bash
+export ZSH="$HOME/.oh-my-zsh"
 
 alias vim="nvim"
 export EDITOR="nvim"
 export VISUAL="nvim"
 
-export ZSH=~/.oh-my-zsh
 # INSTALL: ln -s ~/.config/zsh/themes/simple.zsh-theme $ZSH_CUSTOM/themes/simple.zsh-theme
 export ZSH_THEME="simple"
 
@@ -18,22 +17,13 @@ plugins=(
 source $ZSH/oh-my-zsh.sh
 
 # create tmux sessions
-tmux-sessionizer-widget() {
+tmux_sessionizer_widget() {
   BUFFER="~/.config/bin/tmux-sessionizer $BUFFER"
   zle accept-line
 }
-zle -N tmux-sessionizer-widget
-bindkey '^f' tmux-sessionizer-widget
+zle -N tmux_sessionizer_widget
+bindkey '^F' tmux_sessionizer_widget
 
-# fzf created tmux sessions
-tmux-sessionizer-with-sessions-widget() {
-  BUFFER="~/.config/bin/tmux-sessionizer -s $BUFFER"
-  zle accept-line
-}
-zle -N tmux-sessionizer-with-sessions-widget
-bindkey '^b' tmux-sessionizer-with-sessions-widget
-
-# fzf zsh history
-bindkey '^G' fzf-history-widget
-# set backward-kill-word to <Backspace>
+# fixes
+bindkey '^U' backward-kill-line
 bindkey '^H' backward-kill-word

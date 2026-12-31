@@ -40,7 +40,7 @@ vim.pack.add({
 	-- Color Schemes
 	-- colorbuddy.nvim
 	{ src = "https://github.com/tjdevries/colorbuddy.nvim" },
-	-- colorbuddy.nvim
+	-- zenburn
 	{ src = "https://github.com/thephenrique/zenburn.nvim" },
 
 	-- fidget.nvim

@@ -6,3 +6,5 @@
 
 # ... except.
 !.config
+!.zshrc
+!.XCompose
